@@ -1,24 +1,12 @@
-/* Hiệu ứng rơi thẳng đều như hạt mưa từ trên xuống dưới */
-        @keyframes rainFall {
-            0% {
-                transform: translateY(0);
-                opacity: 0;
-            }
-            10% {
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(115vh);
-                opacity: 0;
-            }
-        }
-    </style>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yêu Quỳnh ❤️</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <div class="content">
         <h1>Yêu Quỳnh <span class="heart-beat">❤️</span></h1>
         <p class="sub-text">Chúc Quỳnh một ngày thật nhiều niềm vui và hạnh phúc ✨</p>
@@ -26,8 +14,6 @@
 
     <script>
         const icons = ['🍀', '🐥', '🐳', '🐋', '🐬', '🍂', '🍃', '🍁', '🌿', '🌷', '🌹', '🌸', '☀️', '❄️', '☁️'];
-        
-        // Chia màn hình thành 16 cột để mưa rơi dày và trải đều khắp màn hình
         const columns = 16;
         let currentCol = 0;
         let count = 0;
@@ -37,7 +23,6 @@
             item.classList.add('rain-item');
             count++;
 
-            // Cứ mỗi 3 giọt rơi xuống có 1 dòng chữ "Yêu Quỳnh ❤️" (xuất hiện dày hơn)
             if (count % 3 === 0) {
                 item.innerText = 'Yêu Quỳnh ❤️';
                 item.classList.add('rain-text');
@@ -47,29 +32,21 @@
                 item.style.fontSize = (20 + Math.random() * 14) + 'px';
             }
 
-            // Phân bổ đều theo 16 cột ngang màn hình
             const colWidth = 100 / columns;
             const randomShift = Math.random() * (colWidth - 2);
             item.style.left = (currentCol * colWidth + randomShift) + 'vw';
             currentCol = (currentCol + 1) % columns;
 
-            // Tốc độ rơi như hạt mưa (từ 3.5 đến 6 giây)
             const duration = 3.5 + Math.random() * 2.5;
             item.style.animationDuration = duration + 's';
 
             document.body.appendChild(item);
-
-            setTimeout(() => {
-                item.remove();
-            }, duration * 1000);
+            setTimeout(() => item.remove(), duration * 1000);
         }
 
-        // Tạo sẵn 30 hạt rơi rải rác ngay lúc mới mở trang
         for (let i = 0; i < 30; i++) {
             setTimeout(createRainDrop, i * 100);
         }
-
-        // Thả mưa liên tục mỗi 130ms
         setInterval(createRainDrop, 130);
     </script>
 </body>
