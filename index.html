@@ -1,0 +1,78 @@
+}
+
+        /* Hiệu ứng rơi thẳng nhẹ nhàng cho chữ để dễ đọc, không bị lộn ngược */
+        @keyframes fallTextOnly {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% { opacity: 0.95; }
+            50% { transform: translateY(55vh) translateX(15px); }
+            90% { opacity: 0.95; }
+            100% {
+                transform: translateY(115vh) translateX(-15px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content">
+        <h1>Yêu Quỳnh <span class="heart-beat">❤️</span></h1>
+        <p class="sub-text">Chúc Quỳnh một ngày thật nhiều niềm vui và hạnh phúc ✨</p>
+    </div>
+
+    <script>
+        const icons = ['🍀', '🐥', '🐳', '🐋', '🐬', '🍂', '🍃', '🍁', '🌿', '🌷', '🌹', '🌸', '☀️', '❄️', '☁️'];
+        
+        const columns = 10;
+        let currentCol = 0;
+        let itemCount = 0;
+
+        function createFallingItem() {
+            const item = document.createElement('div');
+            item.classList.add('falling-item');
+            itemCount++;
+
+            // Cứ mỗi 4 vật rơi xuống thì có 1 dòng chữ "Yêu Quỳnh ❤️" (chiếm khoảng 25%)
+            const isText = (itemCount % 4 === 0);
+
+            if (isText) {
+                item.innerText = 'Yêu Quỳnh ❤️';
+                item.classList.add('falling-text');
+                item.style.fontSize = (18 + Math.random() * 10) + 'px';
+            } else {
+                item.innerText = icons[Math.floor(Math.random() * icons.length)];
+                item.style.fontSize = (22 + Math.random() * 16) + 'px';
+            }
+
+            // Rải đều theo 10 cột khắp chiều ngang màn hình
+            const colWidth = 100 / columns;
+            const randomOffset = Math.random() * (colWidth - 4);
+            const leftPos = (currentCol * colWidth) + randomOffset;
+            
+            item.style.left = leftPos + 'vw';
+            currentCol = (currentCol + 1) % columns;
+
+            // Thời gian rơi từ 5.5 đến 9 giây
+            const duration = 5.5 + Math.random() * 3.5;
+            item.style.animationDuration = duration + 's';
+
+            document.body.appendChild(item);
+
+            setTimeout(() => {
+                item.remove();
+            }, duration * 1000);
+        }
+
+        // Tạo sẵn 16 phần tử rơi ngay từ đầu
+        for (let i = 0; i < 16; i++) {
+            setTimeout(createFallingItem, i * 180);
+        }
+
+        // Thả liên tục mỗi 280ms
+        setInterval(createFallingItem, 280);
+    </script>
+</body>
+</html>
